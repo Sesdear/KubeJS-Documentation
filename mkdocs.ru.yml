@@ -1,0 +1,103 @@
+site_name: KubeJS 2101 — Документация
+site_description: Двуязычная документация KubeJS 2101 (Minecraft 1.21.1 / NeoForge 21.1.199) по закреплённым исходникам.
+site_url: https://sesdear.github.io/KubeJS-Documentation/ru/
+docs_dir: docs/ru
+site_dir: site/ru
+use_directory_urls: true
+theme:
+  name: material
+  language: ru
+  custom_dir: overrides
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Светлая тема
+    - scheme: slate
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Тёмная тема
+extra:
+  base_path: /KubeJS-Documentation/
+  alternate:
+    - name: Русский
+      link: /KubeJS-Documentation/ru/
+      lang: ru
+    - name: English
+      link: /KubeJS-Documentation/en/
+      lang: en
+copyright: KubeJS 2101.7.2 · Minecraft 1.21.1 · NeoForge 21.1.199 · snapshot ba1f7225 · source-verified examples, runtime_tested false
+plugins:
+  - search:
+      lang: ru
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+nav:
+  - Главная: index.md
+  - Начало работы:
+      - Установка и версии: getting-started/installation.md
+      - Папки и типы скриптов: getting-started/folders.md
+      - Первый скрипт: getting-started/first-script.md
+      - Ошибки, логи и перезагрузка: getting-started/errors-reload.md
+      - Метаданные скриптов: getting-started/script-metadata.md
+      - Конфигурация: getting-started/configuration.md
+      - Java из JS и ClassFilter: getting-started/java-interop.md
+  - Практические задачи:
+      - Как убрать рецепт предмета: tasks/remove-recipe.md
+      - Как добавить рецепты: tasks/add-recipes.md
+      - Как изменить рецепт: tasks/modify-recipes.md
+      - Теги: tasks/tags.md
+      - Предметы, еда, инструменты, броня: tasks/items.md
+      - Блоки: tasks/blocks.md
+      - Жидкости: tasks/fluids.md
+      - Эффекты, зелья, атрибуты, вкладки: tasks/misc-registries.md
+      - События: tasks/events.md
+      - Команды: tasks/commands.md
+      - Игроки, мир, сеть: tasks/players-world.md
+      - Данные и ресурсы: tasks/data-assets.md
+      - Просмотрщики рецептов: tasks/recipe-viewers.md
+      - Интеграции: tasks/integrations.md
+      - GUI и уведомления: tasks/gui.md
+      - JSON-схемы рецептов: tasks/recipe-schema-json.md
+  - Полный справочник:
+      - Как читать справочник: reference/index.md
+      - Каталог примеров: reference/examples.md
+      - Покрытие и статусы: reference/coverage.md
+      - "События: запуск/сервер/мир/сеть": reference/events-startup-server.md
+      - События игроков и сущностей: reference/events-players.md
+      - События блоков и предметов: reference/events-blocks-items.md
+      - Клиентские события и просмотрщики: reference/events-client.md
+      - "Глобальные объекты: ядро": reference/globals-core.md
+      - "Глобальные объекты: игровые": reference/globals-game.md
+      - Билдеры предметов и блоков: reference/builders-item-block.md
+      - Билдеры жидкостей и прочего: reference/builders-fluids-misc.md
+      - "Объекты: сущности и мир": reference/objects-entities-world.md
+      - "Объекты: предметы и компоненты": reference/objects-items.md
+      - Рецепты: reference/recipes.md
+      - Команды: reference/commands.md
+      - Интеграции: reference/integrations.md
+      - Аддоны (Java): reference/addons.md
+      - Внутренние вызовы Java: reference/internal.md

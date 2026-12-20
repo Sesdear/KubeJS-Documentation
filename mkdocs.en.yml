@@ -1,0 +1,103 @@
+site_name: KubeJS 2101 — Documentation
+site_description: Bilingual KubeJS 2101 documentation (Minecraft 1.21.1 / NeoForge 21.1.199) from pinned source.
+site_url: https://sesdear.github.io/KubeJS-Documentation/en/
+docs_dir: docs/en
+site_dir: site/en
+use_directory_urls: true
+theme:
+  name: material
+  language: en
+  custom_dir: overrides
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Light mode
+    - scheme: slate
+      primary: deep purple
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Dark mode
+extra:
+  base_path: /KubeJS-Documentation/
+  alternate:
+    - name: Русский
+      link: /KubeJS-Documentation/ru/
+      lang: ru
+    - name: English
+      link: /KubeJS-Documentation/en/
+      lang: en
+copyright: KubeJS 2101.7.2 · Minecraft 1.21.1 · NeoForge 21.1.199 · snapshot ba1f7225 · source-verified examples, runtime_tested false
+plugins:
+  - search:
+      lang: en
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation and versions: getting-started/installation.md
+      - Folders and script types: getting-started/folders.md
+      - First script: getting-started/first-script.md
+      - Errors, logs and reload: getting-started/errors-reload.md
+      - Script metadata: getting-started/script-metadata.md
+      - Configuration: getting-started/configuration.md
+      - Java from JS and ClassFilter: getting-started/java-interop.md
+  - Practical tasks:
+      - How to remove an item recipe: tasks/remove-recipe.md
+      - How to add recipes: tasks/add-recipes.md
+      - How to modify recipes: tasks/modify-recipes.md
+      - Tags: tasks/tags.md
+      - Items, food, tools, armor: tasks/items.md
+      - Blocks: tasks/blocks.md
+      - Fluids: tasks/fluids.md
+      - Effects, potions, attributes, tabs: tasks/misc-registries.md
+      - Events: tasks/events.md
+      - Commands: tasks/commands.md
+      - Players, world, network: tasks/players-world.md
+      - Data and assets: tasks/data-assets.md
+      - Recipe viewers: tasks/recipe-viewers.md
+      - Integrations: tasks/integrations.md
+      - GUI and notifications: tasks/gui.md
+      - JSON recipe schemas: tasks/recipe-schema-json.md
+  - Complete reference:
+      - How to read the reference: reference/index.md
+      - Example catalogue: reference/examples.md
+      - Coverage and statuses: reference/coverage.md
+      - "Events: startup/server/level/network": reference/events-startup-server.md
+      - Player and entity events: reference/events-players.md
+      - Block and item events: reference/events-blocks-items.md
+      - Client events and viewers: reference/events-client.md
+      - "Global objects: core": reference/globals-core.md
+      - "Global objects: game": reference/globals-game.md
+      - Item and block builders: reference/builders-item-block.md
+      - Fluid and misc builders: reference/builders-fluids-misc.md
+      - "Objects: entities and world": reference/objects-entities-world.md
+      - "Objects: items and components": reference/objects-items.md
+      - Recipes: reference/recipes.md
+      - Commands: reference/commands.md
+      - Integrations: reference/integrations.md
+      - Addons (Java): reference/addons.md
+      - Internal Java calls: reference/internal.md

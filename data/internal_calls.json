@@ -1,0 +1,600 @@
+[
+  {
+    "id": "internal.kubejs_context.loadJavaClass",
+    "method": "KubeJSContext.loadJavaClass(string, boolean)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/script/KubeJSContext.java",
+      "line": 164,
+      "line_end": 198,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/script/KubeJSContext.java#L164-L198"
+    },
+    "purpose": {
+      "ru": "Загружает класс через Class.forName после проверки ClassFilter и кэширует NativeJavaClass; используется Java.loadClass/tryLoadClass.",
+      "en": "Loads a class via Class.forName after ClassFilter validation and caches NativeJavaClass; used by Java.loadClass/tryLoadClass."
+    },
+    "why_not_js": {
+      "ru": "JavaWrapper.loadClass / EventHandler; запрещённые пакеты отклоняются до загрузки.",
+      "en": "JavaWrapper.loadClass / EventHandler; denied packages are rejected before loading."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.eventhandler.listen",
+    "method": "EventHandler.listen(Context, ScriptType, Object, IEventHandler)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/event/EventHandler.java",
+      "line": 111,
+      "line_end": 133,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/event/EventHandler.java#L111-L133"
+    },
+    "purpose": {
+      "ru": "Проверяет этап загрузки скриптов, допустимый ScriptType, target и добавляет контейнер обработчика индекса на каждый ScriptType.",
+      "en": "Checks script loading phase, valid ScriptType, target and adds handler container per ScriptType."
+    },
+    "why_not_js": {
+      "ru": "Вызывается из BaseFunction.call при регистрации обработчика; напрямую из JS не предназначен.",
+      "en": "Called from BaseFunction.call during handler registration; not intended for direct JS calls."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.eventhandler.postInternal",
+    "method": "EventHandler.postInternal(ScriptTypeHolder, Object, KubeEvent)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/event/EventHandler.java",
+      "line": 210,
+      "line_end": 245,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/event/EventHandler.java#L210-L245"
+    },
+    "purpose": {
+      "ru": "Запускает контейнеры обработчиков для типа скриптов (и startup для common), ловит EventExit, пишет ошибки в ConsoleJS.",
+      "en": "Runs handler containers for script type (and startup for common), catches EventExit, logs errors to ConsoleJS."
+    },
+    "why_not_js": {
+      "ru": "Вызывается Java-кодом игры при наступлении события; не является JS API.",
+      "en": "Called by game Java code when the event fires; not a JS API."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.targeted.listen",
+    "method": "TargetedEventHandler.listen / createMap",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/event/TargetedEventHandler.java",
+      "line": 55,
+      "line_end": 120,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/event/TargetedEventHandler.java#L55-L120"
+    },
+    "purpose": {
+      "ru": "Хранит отдельные таблицы обработчиков по extraId (target) и объединяет их с нетабличными обработчиками.",
+      "en": "Stores per-extraId handler tables and merges them with untargeted handlers."
+    },
+    "why_not_js": {
+      "ru": "Используется EventHandler.call при EventGroup.event(target, handler).",
+      "en": "Used by EventHandler.call for EventGroup.event(target, handler)."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.kubejsplugin.load",
+    "method": "KubeJSPlugins.load(List<IModFile>, boolean)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/plugin/KubeJSPlugins.java",
+      "line": 32,
+      "line_end": 89,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/plugin/KubeJSPlugins.java#L32-L89"
+    },
+    "purpose": {
+      "ru": "Сканирует kubejs.plugins.txt и kubejs.bindings.txt в модах, загружает плагины и классовые фильтры.",
+      "en": "Scans kubejs.plugins.txt and kubejs.bindings.txt in mods, loads plugins and class filters."
+    },
+    "why_not_js": {
+      "ru": "Внутренняя загрузка мод-плагинов при старте игры; недоступно из JS.",
+      "en": "Internal mod plugin loading at game startup; not accessible from JS."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.scriptmanager.load",
+    "method": "ScriptManager.reload()/load/collectScripts",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/script/ScriptManager.java",
+      "line": 55,
+      "line_end": 230,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/script/ScriptManager.java#L55-L230"
+    },
+    "purpose": {
+      "ru": "Сбрасывает контекст, собирает .js/.ts файлы, сортирует по priority/path, исполняет в KubeJSContext.",
+      "en": "Resets context, collects .js/.ts files, sorts by priority/path, evaluates in KubeJSContext."
+    },
+    "why_not_js": {
+      "ru": "Движок загрузки скриптов; вызывается событиями игры, не пользовательским скриптом.",
+      "en": "Script loading engine; invoked by game events, not by user scripts."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.recipes.post",
+    "method": "RecipesKubeEvent.post(RecipeManagerKJS, Map)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/RecipesKubeEvent.java",
+      "line": 172,
+      "line_end": 255,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/RecipesKubeEvent.java#L172-L255"
+    },
+    "purpose": {
+      "ru": "Разбирает исходные JSON рецептов (с условиями), постит ServerEvents.recipes, применяет изменения и сериализует обратно.",
+      "en": "Parses original recipe JSON (with conditions), posts ServerEvents.recipes, applies changes and serializes back."
+    },
+    "why_not_js": {
+      "ru": "@HideFromJS: внутренняя точка входа из RecipeManagerMixin.",
+      "en": "@HideFromJS: internal entry point from RecipeManagerMixin."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.recipes.discover",
+    "method": "RecipesKubeEvent.discoverRecipes/parseOriginalRecipe",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/RecipesKubeEvent.java",
+      "line": 180,
+      "line_end": 310,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/RecipesKubeEvent.java#L180-L310"
+    },
+    "purpose": {
+      "ru": "Фильтрует рецепты с \"_\" в имени, проверяет conditional codec, создаёт KubeRecipe по схеме или UnknownRecipeSchema.",
+      "en": "Filters recipes starting with \"_\", checks conditional codec, creates KubeRecipe via schema or UnknownRecipeSchema."
+    },
+    "why_not_js": {
+      "ru": "Внутренний разбор рецептов датапака; в JS доступен только через event.recipes/forEachRecipe.",
+      "en": "Internal datapack recipe parsing; JS accesses it only via event.recipes/forEachRecipe."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.recipes.applyChanges",
+    "method": "RecipesKubeEvent.applyChanges(Map)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/RecipesKubeEvent.java",
+      "line": 355,
+      "line_end": 395,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/RecipesKubeEvent.java#L355-L395"
+    },
+    "purpose": {
+      "ru": "Очищает map рецептов и заполняет заново оригинальными изменёнными и добавленными рецептами.",
+      "en": "Clears the recipe map and repopulates it from changed original and added recipes."
+    },
+    "why_not_js": {
+      "ru": "@HideFromJS: вызывается из post после события.",
+      "en": "@HideFromJS: called from post after the event."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.kube_recipe.serialize",
+    "method": "KubeRecipe.serialize/serializeChanges",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/KubeRecipe.java",
+      "line": 130,
+      "line_end": 470,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/KubeRecipe.java#L130-L470"
+    },
+    "purpose": {
+      "ru": "Пишет значения компонентов в JSON, добавляет marker и служебные поля ingredient_actions/modify_result.",
+      "en": "Writes component values into JSON, adds marker and ingredient_actions/modify_result fields."
+    },
+    "why_not_js": {
+      "ru": "Внутренняя сериализация; скрипты меняют рецепт методами id/group/set/merge.",
+      "en": "Internal serialization; scripts modify recipes via id/group/set/merge."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.kube_recipe.afterLoaded",
+    "method": "KubeRecipe.afterLoaded(RecipeValidationContext)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/KubeRecipe.java",
+      "line": 200,
+      "line_end": 235,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/KubeRecipe.java#L200-L235"
+    },
+    "purpose": {
+      "ru": "Запускает постпроцессоры, валидацию компонентов и validate() после чтения рецепта.",
+      "en": "Runs post-processors, component validation and validate() after reading a recipe."
+    },
+    "why_not_js": {
+      "ru": "Вызывается при загрузке/создании рецепта; не JS API.",
+      "en": "Called while loading/creating a recipe; not a JS API."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.recipe_type.call",
+    "method": "RecipeTypeFunction.call(Context, ...)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/RecipeTypeFunction.java",
+      "line": 31,
+      "line_end": 85,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/RecipeTypeFunction.java#L31-L85"
+    },
+    "purpose": {
+      "ru": "Создаёт KubeRecipe из аргументов конструктора, ловит ошибки и возвращает рецепт с creationError.",
+      "en": "Creates KubeRecipe from constructor args, catches errors and returns a recipe with creationError."
+    },
+    "why_not_js": {
+      "ru": "Реализация вызова event.recipes.type(...) из Rhino; не нужно вызывать вручную.",
+      "en": "Implements event.recipes.type(...) from Rhino; do not call manually."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.recipe_filter.wrap",
+    "method": "RecipeFilter.wrap(Context, Object)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/filter/RecipeFilter.java",
+      "line": 25,
+      "line_end": 110,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/filter/RecipeFilter.java#L25-L110"
+    },
+    "purpose": {
+      "ru": "Преобразует строку/массив/объект/функцию/регулярку в дерево фильтров And/Or/Not/ID/etc.",
+      "en": "Converts string/list/object/function/regex into And/Or/Not/ID/etc filter tree."
+    },
+    "why_not_js": {
+      "ru": "Вызывается из Rhino при передаче фильтра в методы рецептов; JS задаёт только исходное значение.",
+      "en": "Called by Rhino when passing a filter; JS only supplies the source value."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.block_state_predicate.wrap",
+    "method": "BlockStatePredicate.wrap(Context, Object)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/block/state/BlockStatePredicate.java",
+      "line": 61,
+      "line_end": 105,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/block/state/BlockStatePredicate.java#L61-L105"
+    },
+    "purpose": {
+      "ru": "Разбирает строку/список/карту/блок/состояние/тег в дерево предикатов состояний.",
+      "en": "Parses string/list/map/block/state/tag into a state predicate tree."
+    },
+    "why_not_js": {
+      "ru": "Вызывается type wrapper при передаче предиката в BlockEvents и билдеры.",
+      "en": "Called by type wrapper when passing a predicate to BlockEvents/builders."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.tag.pre_handle",
+    "method": "PreTagKubeEvent.handle(Map)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/server/tag/PreTagKubeEvent.java",
+      "line": 17,
+      "line_end": 40,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/server/tag/PreTagKubeEvent.java#L17-L40"
+    },
+    "purpose": {
+      "ru": "Первый проход ServerEvents.tags: записывает действия add/remove/removeAll в PreTagWrapper, не имея содержимого тегов.",
+      "en": "First ServerEvents.tags pass: records add/remove/removeAll actions in PreTagWrapper without tag contents."
+    },
+    "why_not_js": {
+      "ru": "Внутренний механизм отложенного применения тегов (см. TagLoaderKJS).",
+      "en": "Internal deferred tag application (see TagLoaderKJS)."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.tag.loader",
+    "method": "TagLoaderKJS.kjs$customTags / TagLoaderKJS",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/core/TagLoaderKJS.java",
+      "line": 18,
+      "line_end": 90,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/core/TagLoaderKJS.java#L18-L90"
+    },
+    "purpose": {
+      "ru": "Второй проход: строит TagKubeEvent с реальными тегами, применяет записанные действия и заменяет map загрузчика.",
+      "en": "Second pass: builds TagKubeEvent with real tags, applies recorded actions and replaces loader map."
+    },
+    "why_not_js": {
+      "ru": "Вызывается миксином TagLoader после загрузки тегов.",
+      "en": "Invoked by TagLoader mixin after loading tags."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.data_pack.flush",
+    "method": "VirtualDataPack.flush / encode DataMapFile",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/script/data/VirtualDataPack.java",
+      "line": 41,
+      "line_end": 60,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/script/data/VirtualDataPack.java#L41-L60"
+    },
+    "purpose": {
+      "ru": "Кодирует data maps в JSON и добавляет виртуальные файлы в датапак.",
+      "en": "Encodes data maps to JSON and adds virtual files to the datapack."
+    },
+    "why_not_js": {
+      "ru": "Внутренняя генерация виртуального пака; JS использует runtime-методы KubeDataGenerator.",
+      "en": "Internal virtual pack generation; JS uses KubeDataGenerator runtime methods."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.asset_pack.flush",
+    "method": "VirtualAssetPack.flush",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/script/data/VirtualAssetPack.java",
+      "line": 40,
+      "line_end": 52,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/script/data/VirtualAssetPack.java#L40-L52"
+    },
+    "purpose": {
+      "ru": "Сбрасывает SoundsGenerator в sounds.json и очищает накопленные звуки.",
+      "en": "Flushes SoundsGenerator into sounds.json and clears accumulated sounds."
+    },
+    "why_not_js": {
+      "ru": "Внутренний этап генерации ресурспака.",
+      "en": "Internal asset pack generation step."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.net.payload.handle",
+    "method": "SendDataFromServerPayload.handle / SendDataFromClientPayload.handle",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/net/SendDataFromClientPayload.java",
+      "line": 28,
+      "line_end": 38,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/net/SendDataFromClientPayload.java#L28-L38"
+    },
+    "purpose": {
+      "ru": "На сервере/клиенте ставит задачу в основной поток и постит NetworkEvents.dataReceived.",
+      "en": "On server/client enqueues work on main thread and posts NetworkEvents.dataReceived."
+    },
+    "why_not_js": {
+      "ru": "Сетевой обработчик NeoForge; скрипты подписываются на NetworkEvents.",
+      "en": "NeoForge payload handler; scripts subscribe to NetworkEvents."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.recipe_viewer.collect",
+    "method": "RecipeViewerData.collect / ItemData.collect / FluidData.collect",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/recipe/viewer/server/ItemData.java",
+      "line": 66,
+      "line_end": 105,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/recipe/viewer/server/ItemData.java#L66-L105"
+    },
+    "purpose": {
+      "ru": "На сервере собирает данные событий RecipeViewerEvents в сериализуемые списки для синхронизации клиенту.",
+      "en": "On the server collects RecipeViewerEvents data into serializable lists for client sync."
+    },
+    "why_not_js": {
+      "ru": "Внутренняя синхронизация просмотрщиков; JS работает через RecipeViewerEvents.",
+      "en": "Internal viewer sync; JS uses RecipeViewerEvents."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.client.reload_scripts",
+    "method": "KubeJSClient.reloadClientScripts / KubeJSClientCommands.reload*",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/client/KubeJSClient.java",
+      "line": 47,
+      "line_end": 60,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/client/KubeJSClient.java#L47-L60"
+    },
+    "purpose": {
+      "ru": "Перезагружает клиентские скрипты и пересобирает client tooltips; вызывается командой /kubejs reload client-scripts и F3+T.",
+      "en": "Reloads client scripts and rebuilds client tooltips; called by /kubejs reload client-scripts and F3+T."
+    },
+    "why_not_js": {
+      "ru": "Точка входа команды/события, не JS API.",
+      "en": "Command/event entry point, not a JS API."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.server.reload_resources",
+    "method": "KubeJSReloadListener.onResourceManagerReload",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/server/KubeJSReloadListener.java",
+      "line": 12,
+      "line_end": 16,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/server/KubeJSReloadListener.java#L12-L16"
+    },
+    "purpose": {
+      "ru": "После перезагрузки ресурсов постит ServerEvents.afterRecipes.",
+      "en": "Posts ServerEvents.afterRecipes after resource reload."
+    },
+    "why_not_js": {
+      "ru": "Реализация ReloadListener; JS отвечает через ServerEvents.afterRecipes.",
+      "en": "ReloadListener implementation; JS reacts via ServerEvents.afterRecipes."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.registry.event_build",
+    "method": "RegistryKubeEvent.afterPosted / createTransformedObject",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/registry/RegistryKubeEvent.java",
+      "line": 29,
+      "line_end": 100,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/registry/RegistryKubeEvent.java#L29-L100"
+    },
+    "purpose": {
+      "ru": "Создаёт дополнительные объекты (item для block, block/bucket для fluid) и превращает билдеры в зарегистрированные объекты.",
+      "en": "Creates additional objects (block item, fluid block/bucket) and turns builders into registered objects."
+    },
+    "why_not_js": {
+      "ru": "Внутренний цикл регистрации startup-объектов.",
+      "en": "Internal startup registry cycle."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.server_manager.registry_data",
+    "method": "ServerScriptManager.loadAdditional / createPackResources",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/server/ServerScriptManager.java",
+      "line": 62,
+      "line_end": 267,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/server/ServerScriptManager.java#L62-L267"
+    },
+    "purpose": {
+      "ru": "Собирает виртуальные data pack паки, запускает ServerEvents.registry и кодирует билдеры в JSON реестров.",
+      "en": "Builds virtual data packs, runs ServerEvents.registry and encodes builders into registry JSON."
+    },
+    "why_not_js": {
+      "ru": "Внутренний жизненный цикл загрузки данных сервера.",
+      "en": "Internal server data loading lifecycle."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.player_events.dispatch",
+    "method": "KubeJSPlayerEventHandler / KubeJSBlockEventHandler / KubeJSItemEventHandler",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/player/KubeJSPlayerEventHandler.java",
+      "line": 26,
+      "line_end": 178,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/player/KubeJSPlayerEventHandler.java#L26-L178"
+    },
+    "purpose": {
+      "ru": "Мосты от Forge/NeoForge событий к KubeJS EventHandler с проверкой target и применением результата (cancel/applyCancel/applyTristate).",
+      "en": "Bridges Forge/NeoForge events to KubeJS EventHandler with target checks and result application (cancel/applyCancel/applyTristate)."
+    },
+    "why_not_js": {
+      "ru": "Java-подписки на шину событий; не вызываются из JS напрямую.",
+      "en": "Java event-bus subscriptions; not called directly from JS."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  },
+  {
+    "id": "internal.wrapper_func_adapter",
+    "method": "NativeEventWrapper.onEvent(Context, EventPriority, Class, Consumer)",
+    "source": {
+      "file": "src/main/java/dev/latvian/mods/kubejs/plugin/builtin/wrapper/NativeEventWrapper.java",
+      "line": 30,
+      "line_end": 55,
+      "sha": "ba1f722587e57ba08f922dfe9ca119b9345beaa9",
+      "url": "https://github.com/kube-mods/kubejs/blob/ba1f722587e57ba08f922dfe9ca119b9345beaa9/src/main/java/dev/latvian/mods/kubejs/plugin/builtin/wrapper/NativeEventWrapper.java#L30-L55"
+    },
+    "purpose": {
+      "ru": "Создаёт или переиспользует Listeners для класса события и приоритета и регистрирует его на NeoForge/KubeJS mod bus.",
+      "en": "Creates/reuses Listeners per event class and priority and registers it on NeoForge/KubeJS mod bus."
+    },
+    "why_not_js": {
+      "ru": "Вызывается через NativeEvents.onEvent; сам адаптер слушателей недоступен как объект из JS.",
+      "en": "Invoked via NativeEvents.onEvent; the listener adapter itself is not exposed as a JS object."
+    },
+    "public_js_api": false,
+    "dependencies": [
+      "kubejs"
+    ]
+  }
+]

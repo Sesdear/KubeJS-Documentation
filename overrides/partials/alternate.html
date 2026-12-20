@@ -1,0 +1,20 @@
+{#- Language switcher to the same article in the other language. -#}
+{% set base = config.extra.base_path %}
+<div class="md-header__option">
+  <div class="md-select">
+    {% set icon = config.theme.icon.alternate or "material/translate" %}
+    <button class="md-header__button md-icon" aria-label="Language">
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        <li class="md-select__item">
+          <a href="{{ base }}ru/{{ page.url }}" hreflang="ru" class="md-select__link" data-lang="ru">Русский</a>
+        </li>
+        <li class="md-select__item">
+          <a href="{{ base }}en/{{ page.url }}" hreflang="en" class="md-select__link" data-lang="en">English</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
